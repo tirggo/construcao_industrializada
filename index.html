@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infográfico - Construção Industrializada 2025</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background-color: #f9fafb; 
+      color: #111827;
+    }
+    .chart-container { 
+      max-width: 700px; 
+      margin: auto; 
+      height: 380px; 
+    }
+    h1, h2 { font-weight: 700; }
+    a { color: #D71949; text-decoration: underline; }
+  </style>
+</head>
+<body class="p-6">
+
+  <header class="flex flex-col md:flex-row justify-center items-center mb-10 text-center gap-4">
+    <img src="dt_senai.png" alt="Distrito Tecnológico SENAI-SP" class="w-24 h-24">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-bold text-[#D71949] mb-2">Construção Industrializada (Off-Site)</h1>
+      <p class="text-lg text-gray-600">Sistemas, Inovação e Perspectivas de Mercado 2025</p>
+    </div>
+  </header>
+
+  <section class="mb-10 bg-white p-6 rounded-2xl shadow-lg border-l-8 border-[#D71949]">
+    <h2 class="text-2xl mb-4 text-[#D71949]">1. Sistemas Modulares (Volumétricos e Painéis)</h2>
+    <div class="chart-container">
+      <canvas id="chartModulares"></canvas>
+    </div>
+    <p class="mt-4 text-gray-700"><strong>💰 Faturamento 2024:</strong> Alea – R$ 200 milhões</p>
+    <p class="text-sm text-gray-500">Fonte: 
+      <a href="https://www.terracotta.ventures/hub/conteudo/tes-construcao-modular-2-case-alea" target="_blank">
+        Terracotta Ventures (2025)
+      </a>
+    </p>
+  </section>
+
+  <section class="mb-10 bg-white p-6 rounded-2xl shadow-lg border-l-8 border-[#D71949]">
+    <h2 class="text-2xl mb-4 text-[#D71949]">2. Light Steel Frame (LSF) / Construção a Seco</h2>
+    <div class="chart-container">
+      <canvas id="chartLSF"></canvas>
+    </div>
+    <p class="mt-4 text-gray-700">
+      <strong>💰 Faturamento 2024:</strong> SteelCorp – R$ 600 milhões<br>
+      <strong>🎯 Meta 2025:</strong> R$ 1,5 bilhão
+    </p>
+    <p class="text-sm text-gray-500">Fontes:
+      <a href="https://www.infomoney.com.br/business/roberto-justus-fecha-com-novo-investidor-para-steelcorp-e-projeta-triplicar-producao/" target="_blank">Infomoney (2024)</a>,
+      <a href="https://exame.com/negocios/a-aposta-bilionaria-de-roberto-justus-numa-inovacao-para-a-construcao-civil/" target="_blank">Exame (2025)</a>
+    </p>
+  </section>
+
+  <section class="mb-10 bg-white p-6 rounded-2xl shadow-lg border-l-8 border-[#D71949]">
+    <h2 class="text-2xl mb-4 text-[#D71949]">3. Concreto Pré-Moldado e Pré-Fabricado</h2>
+    <div class="chart-container">
+      <canvas id="chartConcreto"></canvas>
+    </div>
+    <p class="mt-4 text-gray-700">
+      <strong>💰 Faturamento 2024:</strong> R$ 143,81 bilhões (setor agregado)<br>
+      <strong>📈 Fonte:</strong> Revista OE (2025), FGV/Abcic (2025)
+    </p>
+    <p class="text-sm text-gray-500">
+      <a href="https://revistaoe.com.br/ranking-2024-as-10-maiores-construtoras-do-brasil-em-faturamento/" target="_blank">Revista OE (2025)</a>,
+      <a href="https://www.cimentoitambe.com.br/fgv-estima-crescimento-da-producao-de-pre-fabricados-de-concreto-em-2024/" target="_blank">FGV/Abcic (2025)</a>
+    </p>
+  </section>
+
+  <footer class="text-center mt-10 text-gray-600 text-sm border-t pt-6">
+    <p>🔗 Dados e fontes completas disponíveis nas publicações setoriais 2024–2025.</p>
+    <p>Elaboração: <strong>Distrito Tecnológico SENAI-SP</strong> | Publicação em <strong>GitHub Pages</strong></p>
+  </footer>
+
+  <script>
+    new Chart(document.getElementById("chartModulares"), {
+      type: 'bar',
+      data: {
+        labels: ['Alea'],
+        datasets: [{
+          label: 'Faturamento 2024 (R$ milhões)',
+          data: [200],
+          backgroundColor: '#D71949'
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById("chartLSF"), {
+      type: 'bar',
+      data: {
+        labels: ['SteelCorp 2024', 'Meta 2025'],
+        datasets: [{
+          label: 'Faturamento (R$ milhões)',
+          data: [600, 1500],
+          backgroundColor: ['#D71949', '#6B7280']
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById("chartConcreto"), {
+      type: 'bar',
+      data: {
+        labels: ['Setor de Pré-Fabricados (2024)'],
+        datasets: [{
+          label: 'Faturamento (R$ bilhões)',
+          data: [143.81],
+          backgroundColor: '#D71949'
+        }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true } },
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+
+</body>
+</html>
